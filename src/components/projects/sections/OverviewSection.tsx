@@ -80,9 +80,11 @@ export default function OverviewSection({ meta, challenge, solution }: OverviewS
                                     key={item.label}
                                     className="min-h-[164px] rounded-[18px] border border-white/10 bg-white/[0.04] px-6 pt-5"
                                 >
-                                    <span aria-hidden="true" className="block text-[40px] leading-[48px]">
-                                        {item.emoji}
-                                    </span>
+                                    {item.emoji && (
+                                        <span aria-hidden="true" className="block text-[40px] leading-[48px]">
+                                            {item.emoji}
+                                        </span>
+                                    )}
                                     <dt className="mt-[18px] text-[13px] leading-5 text-white/50">
                                         {item.label}
                                     </dt>

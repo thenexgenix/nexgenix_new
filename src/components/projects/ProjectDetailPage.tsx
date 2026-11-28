@@ -12,7 +12,6 @@ import type { ProjectDetails } from "./types";
 import CollaborationSection from "./sections/CollaborationSection";
 import ContactSection from "./sections/ContactSection";
 import JourneySection from "./sections/JourneySection";
-import TeamSection from "./sections/TeamSection";
 import MobileShowcaseSection from "./sections/MobileShowcaseSection";
 import { NEXGENIX_CONTACT } from "./data/company";
 
@@ -57,7 +56,6 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 />
             )}
             {project.journey && <JourneySection journey={project.journey} />}
-            {project.team && <TeamSection team={project.team} />}
             {project.collaboration && <CollaborationSection collaboration={project.collaboration} />}
             {project.impact && (
                 <ImpactSection

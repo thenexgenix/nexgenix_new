@@ -234,64 +234,6 @@ export const academiaDashboard: ProjectDetails = {
         ],
     },
 
-    team: {
-        badge: "Meet The Team",
-        title: "The Minds Behind",
-        highlight: "ACADEMIA DASHBOARD",
-        // The design shows no team subtitle; this line comes from the journey section.
-        subtitle: "Simplifying Academic Monitoring Through Digital Intelligence",
-        members: [
-            {
-                name: "Prashanta Dey",
-                role: "Product Visionary",
-                description:
-                    "Conceived the core idea behind Nexgenix and defined the strategic product direction. Leads innovation, growth planning, and overall business execution.",
-                icon: "brain",
-                tone: "blue",
-                image: {
-                    src: "/projects/academia dashboard/team-prashanta.svg",
-                    alt: "Portrait of Prashanta Dey",
-                },
-            },
-            {
-                name: "Khaled Ammar",
-                role: "Lead UI/UX Designer",
-                description:
-                    "Designed the full user experience and interface, focusing on clean visuals, smooth interactions, and intuitive usability.",
-                icon: "palette",
-                tone: "blue",
-                image: {
-                    src: "/projects/academia dashboard/team-khaled.svg",
-                    alt: "Portrait of Khaled Ammar",
-                },
-            },
-            {
-                name: "Jannatul Nayeem",
-                role: "Flutter Team Lead",
-                description:
-                    "Led the Flutter development team and ensured the mobile app was efficient, scalable, and high-performing.",
-                icon: "search",
-                tone: "pink",
-                image: {
-                    src: "/projects/academia dashboard/team-jannatul.svg",
-                    alt: "Portrait of Jannatul Nayeem",
-                },
-            },
-            {
-                name: "Saqib",
-                role: "Frontend Developer",
-                description:
-                    "Built the frontend interface and turned design concepts into responsive, functional web experiences.",
-                icon: "briefcase",
-                tone: "green",
-                image: {
-                    src: "/projects/academia dashboard/team-saqib.svg",
-                    alt: "Portrait of Saqib",
-                },
-            },
-        ],
-    },
-
     collaboration: {
         title: "Our Collaborative Journey",
         // The first line of the design copy was cut off; the readable text starts here.

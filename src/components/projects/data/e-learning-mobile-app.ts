@@ -201,64 +201,6 @@ export const eLearningMobileApp: ProjectDetails = {
         ],
     },
 
-    team: {
-        badge: "Meet The Team",
-        title: "The Minds Behind",
-        // The design heading reads "FOODY" here; kept as shown.
-        highlight: "FOODY",
-        subtitle: "Building a Seamless Digital Food Delivery Experience",
-        members: [
-            {
-                name: "Prashanta Dey",
-                role: "Product Visionary",
-                description:
-                    "Conceived the core idea behind Nexgenix and defined the strategic product direction. Leads innovation, growth planning, and overall business execution.",
-                icon: "brain",
-                tone: "blue",
-                image: {
-                    src: "/projects/e-learning mobile app/team-prashanta.svg",
-                    alt: "Portrait of Prashanta Dey",
-                },
-            },
-            {
-                name: "Khaled Ammar",
-                role: "Lead UI/UX Designer",
-                description:
-                    "Designed the full user experience and interface, focusing on clean visuals, smooth interactions, and intuitive usability.",
-                icon: "palette",
-                tone: "blue",
-                image: {
-                    src: "/projects/e-learning mobile app/team-khaled.svg",
-                    alt: "Portrait of Khaled Ammar",
-                },
-            },
-            {
-                name: "Jannatul Nayeem",
-                role: "Flutter Team Lead",
-                description:
-                    "Led the Flutter development team and ensured the mobile app was efficient, scalable, and high-performing.",
-                icon: "search",
-                tone: "pink",
-                image: {
-                    src: "/projects/e-learning mobile app/team-jannatul.svg",
-                    alt: "Portrait of Jannatul Nayeem",
-                },
-            },
-            {
-                name: "Saqib",
-                role: "Frontend Developer",
-                description:
-                    "Built the frontend interface and turned design concepts into responsive, functional web experiences.",
-                icon: "briefcase",
-                tone: "green",
-                image: {
-                    src: "/projects/e-learning mobile app/team-saqib.svg",
-                    alt: "Portrait of Saqib",
-                },
-            },
-        ],
-    },
-
     collaboration: {
         title: "Our Collaborative Journey",
         description:

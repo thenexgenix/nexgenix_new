@@ -1,5 +1,4 @@
 import type { IconName } from "./ui/Icons";
-import type { BadgeTone } from "./ui/IconBadge";
 
 /**
  * An image that is supplied separately from the code.
@@ -75,18 +74,6 @@ export interface JourneyMilestone {
     highlights: string[];
 }
 
-/** One person card in the "Meet The Team" section. */
-export interface TeamMember {
-    name: string;
-    role: string;
-    description: string;
-    /** Icon in the round badge under the photo. */
-    icon: IconName;
-    /** Badge colour. */
-    tone: BadgeTone;
-    image: ProjectImage;
-}
-
 /** One tile in the "Our Collaborative Journey" card. */
 export interface CollaborationStat {
     icon: IconName;
@@ -98,12 +85,6 @@ export interface JourneyContent extends SectionIntro {
     badge: string;
     highlight: string;
     milestones: JourneyMilestone[];
-}
-
-export interface TeamContent extends SectionIntro {
-    badge: string;
-    highlight: string;
-    members: TeamMember[];
 }
 
 export interface CollaborationContent {
@@ -140,11 +121,7 @@ export interface ProjectDetails {
     challenge: NarrativeCard;
     solution: NarrativeCard;
 
-    /*
-     * Optional sections. A project only defines the blocks that appear in its
-     * design; ProjectDetailPage skips any block that is not provided.
-     * Ainbondu defines every block, so its page is unchanged.
-     */
+    /** Optional sections rendered only when they are defined by a project. */
     responsive?: SectionIntro & { image: ProjectImage };
     /**
      * Mobile-only designs show one centered phone image under the section title,
@@ -165,7 +142,6 @@ export interface ProjectDetails {
     platforms?: SectionIntro & { items: PlatformShowcase[] };
     process?: SectionIntro & { steps: ProcessStep[] };
     journey?: JourneyContent;
-    team?: TeamContent;
     collaboration?: CollaborationContent;
     impact?: SectionIntro & { stats: ImpactStat[] };
     testimonial?: {
