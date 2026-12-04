@@ -3,17 +3,17 @@ import type { ReactNode } from "react";
 import "../globals.css";
 
 export const metadata: Metadata = {
-    title: {
-        default: "Admin",
-        template: "%s | NexGenix Admin",
-    },
-    robots: { index: false, follow: false },
+  title: {
+    default: "Admin",
+    template: "%s | NexGenix Admin",
+  },
+  robots: { index: false, follow: false },
 };
 
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
-    return (
-        <html lang="en">
-            <body>{children}</body>
-        </html>
-    );
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }

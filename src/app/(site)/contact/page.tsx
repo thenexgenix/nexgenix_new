@@ -3,7 +3,8 @@ import ServiceContactPage from "@/components/contact/ServiceContactPage";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Tell NexGenix about your project and our team will get back to you within 24 hours.",
+  description:
+    "Tell NexGenix about your project and our team will get back to you within 24 hours.",
 };
 
 /**

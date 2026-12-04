@@ -13,9 +13,10 @@ const FRAME_DURATION = 1000 / FRAME_RATE;
  */
 const FRAME_SOURCES = Array.from({ length: FRAME_COUNT }, (_, index) => {
   const frameNumber = index + 1;
-  const fileName = frameNumber <= 88
-    ? `Prop=${String(frameNumber).padStart(2, "0")}`
-    : `Prop=Prop${frameNumber}`;
+  const fileName =
+    frameNumber <= 88
+      ? `Prop=${String(frameNumber).padStart(2, "0")}`
+      : `Prop=Prop${frameNumber}`;
 
   return `/assets/logo animation/${fileName}@2x.png`;
 });
@@ -35,19 +36,20 @@ export default function LogoAnimation() {
     let isPrepared = false;
     let hasStarted = false;
 
-    const preload = (src: string) => new Promise<void>((resolve) => {
-      const image = new window.Image();
-      image.onload = () => {
-        const decoded = image.decode?.();
-        if (decoded) {
-          decoded.then(resolve, resolve);
-        } else {
-          resolve();
-        }
-      };
-      image.onerror = () => resolve();
-      image.src = src;
-    });
+    const preload = (src: string) =>
+      new Promise<void>((resolve) => {
+        const image = new window.Image();
+        image.onload = () => {
+          const decoded = image.decode?.();
+          if (decoded) {
+            decoded.then(resolve, resolve);
+          } else {
+            resolve();
+          }
+        };
+        image.onerror = () => resolve();
+        image.src = src;
+      });
 
     const play = () => {
       if (cancelled || hasStarted) return;

@@ -23,13 +23,16 @@ export default function ServiceContactPage() {
 
   return (
     <main className="service-contact-page">
-      <section className="service-contact-section" aria-labelledby="service-contact-title">
+      <section
+        className="service-contact-section"
+        aria-labelledby="service-contact-title"
+      >
         <div className="service-contact-shell">
           <div className="service-contact-card">
             <h1 id="service-contact-title">Let&apos;s Connect</h1>
             <p className="service-contact-intro">
-              We&apos;d love to hear from you. Fill out the form below, and we&apos;ll get back to you
-              within 24
+              We&apos;d love to hear from you. Fill out the form below, and
+              we&apos;ll get back to you within 24
               <br />
               hours.
             </p>
@@ -93,7 +96,12 @@ export default function ServiceContactPage() {
               </div>
 
               <label className="service-contact-terms" htmlFor="service-terms">
-                <input id="service-terms" name="terms" type="checkbox" required />
+                <input
+                  id="service-terms"
+                  name="terms"
+                  type="checkbox"
+                  required
+                />
                 <span>I accept the Terms and Condition</span>
               </label>
 

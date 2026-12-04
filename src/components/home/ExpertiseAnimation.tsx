@@ -31,13 +31,78 @@ const EASE = {
 
 // Array order = fall order (nothing falls in parallel)
 const blocks: LogoBlock[] = [
-  { id: "python", label: "Python", asset: "/assets/expertise/python-landed.svg", column: 1, row: 3, startX: -26, startRotation: -22, landTilt: -9 },
-  { id: "laravel", label: "Laravel", asset: "/assets/expertise/laravel-landed.svg", column: 3, row: 3, startX: 38, startRotation: 27, landTilt: 10 },
-  { id: "flutter", label: "Flutter", asset: "/assets/expertise/flutter-landed.svg", column: 2, row: 3, startX: -18, startRotation: -31, landTilt: -4, wedge: true },
-  { id: "nodejs", label: "Node.js", asset: "/assets/expertise/nodejs-landed.svg", column: 1, row: 2, startX: 32, startRotation: 21, landTilt: 5 },
-  { id: "django", label: "Django", asset: "/assets/expertise/django-landed.svg", column: 3, row: 2, startX: -37, startRotation: -28, landTilt: -5 },
-  { id: "react", label: "React", asset: "/assets/expertise/react-landed.svg", column: 2, row: 2, startX: 28, startRotation: 24, landTilt: 4, wedge: true },
-  { id: "figma", label: "Figma", asset: "/assets/expertise/figma-landed.svg", column: 1, row: 1, startX: -34, startRotation: -19, landTilt: -7 },
+  {
+    id: "python",
+    label: "Python",
+    asset: "/assets/expertise/python-landed.svg",
+    column: 1,
+    row: 3,
+    startX: -26,
+    startRotation: -22,
+    landTilt: -9,
+  },
+  {
+    id: "laravel",
+    label: "Laravel",
+    asset: "/assets/expertise/laravel-landed.svg",
+    column: 3,
+    row: 3,
+    startX: 38,
+    startRotation: 27,
+    landTilt: 10,
+  },
+  {
+    id: "flutter",
+    label: "Flutter",
+    asset: "/assets/expertise/flutter-landed.svg",
+    column: 2,
+    row: 3,
+    startX: -18,
+    startRotation: -31,
+    landTilt: -4,
+    wedge: true,
+  },
+  {
+    id: "nodejs",
+    label: "Node.js",
+    asset: "/assets/expertise/nodejs-landed.svg",
+    column: 1,
+    row: 2,
+    startX: 32,
+    startRotation: 21,
+    landTilt: 5,
+  },
+  {
+    id: "django",
+    label: "Django",
+    asset: "/assets/expertise/django-landed.svg",
+    column: 3,
+    row: 2,
+    startX: -37,
+    startRotation: -28,
+    landTilt: -5,
+  },
+  {
+    id: "react",
+    label: "React",
+    asset: "/assets/expertise/react-landed.svg",
+    column: 2,
+    row: 2,
+    startX: 28,
+    startRotation: 24,
+    landTilt: 4,
+    wedge: true,
+  },
+  {
+    id: "figma",
+    label: "Figma",
+    asset: "/assets/expertise/figma-landed.svg",
+    column: 1,
+    row: 1,
+    startX: -34,
+    startRotation: -19,
+    landTilt: -7,
+  },
 ];
 
 type CssVars = React.CSSProperties & Record<`--${string}`, string | number>;
@@ -53,11 +118,14 @@ type Track = { y: Pt[]; x: Pt[]; r: Pt[] };
  */
 function planTimeline(s: number, top: Record<string, number>) {
   const g = BLOCK_GAP;
-  const byId = Object.fromEntries(blocks.map((b) => [b.id, b])) as Record<string, LogoBlock>;
+  const byId = Object.fromEntries(blocks.map((b) => [b.id, b])) as Record<
+    string,
+    LogoBlock
+  >;
   const tracks: Record<string, Track> = {};
 
   const inward = 0.17 * s + g; // python / laravel rest this far towards each other (gap ≈ 0.56 of a block)
-  const seam = 0.20 * s + g / 2; // nodejs / django rest on the seams, a bit apart from each other
+  const seam = 0.2 * s + g / 2; // nodejs / django rest on the seams, a bit apart from each other
   const edgeY = -(s + g); // resting on top of the row below
 
   // free fall -> first corner touches -> tips flat
@@ -161,13 +229,27 @@ function planTimeline(s: number, top: Record<string, number>) {
   return { tracks, total: total + 0.05 };
 }
 
-function toKeyframes(points: Pt[], total: number, prop: "x" | "y" | "r"): Keyframe[] {
-  const pts = points.filter((p, i) => !(i < points.length - 1 && points[i + 1].t === p.t && points[i + 1].v === p.v));
+function toKeyframes(
+  points: Pt[],
+  total: number,
+  prop: "x" | "y" | "r",
+): Keyframe[] {
+  const pts = points.filter(
+    (p, i) =>
+      !(
+        i < points.length - 1 &&
+        points[i + 1].t === p.t &&
+        points[i + 1].v === p.v
+      ),
+  );
   const last = pts[pts.length - 1];
   if (last.t < total) pts.push({ t: total, v: last.v });
 
   return pts.map((p) => {
-    const frame: Keyframe = { offset: Math.min(1, p.t / total), easing: p.ease ?? "linear" };
+    const frame: Keyframe = {
+      offset: Math.min(1, p.t / total),
+      easing: p.ease ?? "linear",
+    };
     if (prop === "r") frame.rotate = `${p.v}deg`;
     else if (prop === "x") frame.translate = `${p.v}px 0px`;
     else frame.translate = `0px ${p.v}px`;
@@ -182,7 +264,8 @@ function play(stage: HTMLElement): Animation[] {
   const parts = new Map<string, { block: HTMLElement; body: HTMLElement }>();
   stage.querySelectorAll<HTMLElement>("[data-block]").forEach((block) => {
     const body = block.querySelector<HTMLElement>(".expertise-block__body");
-    if (body && block.dataset.block) parts.set(block.dataset.block, { block, body });
+    if (body && block.dataset.block)
+      parts.set(block.dataset.block, { block, body });
   });
 
   const first = parts.values().next().value;
@@ -195,7 +278,11 @@ function play(stage: HTMLElement): Animation[] {
   });
 
   const { tracks, total } = planTimeline(s, top);
-  const options: KeyframeAnimationOptions = { duration: total * 1000, fill: "both", easing: "linear" };
+  const options: KeyframeAnimationOptions = {
+    duration: total * 1000,
+    fill: "both",
+    easing: "linear",
+  };
   const animations: Animation[] = [];
 
   Object.entries(tracks).forEach(([id, track]) => {
@@ -256,8 +343,20 @@ export default function ExpertiseAnimation() {
             style={{ gridColumn: block.column, gridRow: block.row }}
           >
             {/* pivots on the corner that touches down first */}
-            <div className="expertise-block__body" style={{ transformOrigin: block.landTilt < 0 ? "0% 100%" : "100% 100%" }}>
-              <Image className="expertise-block__asset" src={block.asset} alt={`${block.label} logo`} width={197} height={197} unoptimized />
+            <div
+              className="expertise-block__body"
+              style={{
+                transformOrigin: block.landTilt < 0 ? "0% 100%" : "100% 100%",
+              }}
+            >
+              <Image
+                className="expertise-block__asset"
+                src={block.asset}
+                alt={`${block.label} logo`}
+                width={197}
+                height={197}
+                unoptimized
+              />
             </div>
           </div>
         ))}

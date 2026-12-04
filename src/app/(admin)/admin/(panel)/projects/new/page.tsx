@@ -5,22 +5,22 @@ import { blankProject } from "@/components/admin/project-editor/draft";
 import { requireAdmin } from "@/lib/auth/session";
 
 export default function NewProjectPage() {
-    return (
-        <Suspense fallback={null}>
-            <NewProject />
-        </Suspense>
-    );
+  return (
+    <Suspense fallback={null}>
+      <NewProject />
+    </Suspense>
+  );
 }
 
 async function NewProject() {
-    await requireAdmin();
+  await requireAdmin();
 
-    return (
-        <>
-            <span className={eyebrow}>Projects</span>
-            <h1 className={pageTitle}>New project</h1>
-            <p className={`${muted} mb-8`}>Fill in each section, then save.</p>
-            <ProjectEditor initial={blankProject()} />
-        </>
-    );
+  return (
+    <>
+      <span className={eyebrow}>Projects</span>
+      <h1 className={pageTitle}>New project</h1>
+      <p className={`${muted} mb-8`}>Fill in each section, then save.</p>
+      <ProjectEditor initial={blankProject()} />
+    </>
+  );
 }

@@ -3,7 +3,8 @@ import AboutPage from "@/components/about/AboutPage";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn more about the people, purpose, and vision behind NexGenix.",
+  description:
+    "Learn more about the people, purpose, and vision behind NexGenix.",
 };
 
 export default function AboutRoute() {

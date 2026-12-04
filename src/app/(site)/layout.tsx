@@ -8,20 +8,20 @@ import "../../components/services/ServiceDetailPage.css";
 import Header from "@/components/layout/Header";
 
 export const metadata: Metadata = {
-    title: {
-        default: "NexGenix",
-        template: "%s | NexGenix",
-    },
-    description: "NexGenix - Let your brand shine online.",
+  title: {
+    default: "NexGenix",
+    template: "%s | NexGenix",
+  },
+  description: "NexGenix - Let your brand shine online.",
 };
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
-    return (
-        <html lang="en" data-scroll-behavior="smooth">
-            <body>
-                <Header />
-                {children}
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <Header />
+        {children}
+      </body>
+    </html>
+  );
 }

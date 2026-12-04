@@ -41,7 +41,11 @@
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 32px;
   background:
-    radial-gradient(circle at 92% 88%, rgba(49, 53, 96, 0.9) 0%, transparent 46%),
+    radial-gradient(
+      circle at 92% 88%,
+      rgba(49, 53, 96, 0.9) 0%,
+      transparent 46%
+    ),
     linear-gradient(120deg, #2a193c 0%, #342753 48%, #291937 100%);
   box-shadow:
     0 0 60px rgba(170, 40, 255, 0.42),
@@ -169,7 +173,9 @@
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: filter 160ms ease, transform 160ms ease;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
 }
 
 .service-contact-submit:hover {

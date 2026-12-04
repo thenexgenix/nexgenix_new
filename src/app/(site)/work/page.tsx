@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import WorkPage from "@/components/work/WorkPage";
+import { loadWorkCards } from "@/lib/projects/public";
 
 export const metadata: Metadata = {
   title: "Our Projects",
@@ -25,17 +26,20 @@ function firstValue(value: string | string[] | undefined): string {
 }
 
 /**
- * `searchParams` is request-time data. Cache Components therefore requires the
- * component that awaits it to sit behind a Suspense boundary so the rest of
- * the route can still be prerendered.
+ * `searchParams` and the database are request-time data, so this content sits
+ * behind a Suspense boundary.
  */
 async function WorkRouteContent({ searchParams }: WorkRouteProps) {
   const params = await searchParams;
   const requestedPage = Number.parseInt(firstValue(params.page) || "1", 10);
+  const projects = await loadWorkCards();
 
   return (
     <WorkPage
-      page={Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1}
+      projects={projects}
+      page={
+        Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1
+      }
       search={firstValue(params.q)}
       category={firstValue(params.category)}
     />
